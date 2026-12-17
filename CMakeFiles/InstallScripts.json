@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

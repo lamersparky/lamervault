@@ -1,0 +1,35 @@
+Start testing: Nov 21 19:25 CST
+----------------------------------------------------------
+1/2 Testing: lamervault-core-tests
+1/2 Test: lamervault-core-tests
+Command: "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui/lamervault-core-tests" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/tests/fixtures/legacy 1.1.0 fixture.dat" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui/test-data"
+Directory: /home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui
+"lamervault-core-tests" start time: Nov 21 19:25 CST
+Output:
+----------------------------------------------------------
+PASS: legacy 1.1.0 read, format round-trip, Unicode, CSV/JSON, backup, corruption guard, CSPRNG
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"lamervault-core-tests" end time: Nov 21 19:25 CST
+"lamervault-core-tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: lamervault-cli-compatibility
+2/2 Test: lamervault-cli-compatibility
+Command: "/usr/bin/bash" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/tests/compatibility_test.sh" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui/lamervault" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/legacy/lamervault-1.1.0" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/tests/fixtures/legacy 1.1.0 fixture.dat" "/home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui/test-data"
+Directory: /home/delta/Downloads/lamervault-drc/LamerVault-CrossPlatform-1.0.0/build/linux-release-gui
+"lamervault-cli-compatibility" start time: Nov 21 19:25 CST
+Output:
+----------------------------------------------------------
+PASS: original CLI -> refactored CLI -> original CLI cross-compatibility
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"lamervault-cli-compatibility" end time: Nov 21 19:25 CST
+"lamervault-cli-compatibility" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 21 19:25 CST
