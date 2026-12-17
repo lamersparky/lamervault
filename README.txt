@@ -1,82 +1,44 @@
-LAMERVAULT 1.0.0
-================
+# LamerVault 1.0.0 cross-platform engineering build
 
-Portable C++20 password vault for Linux thumbdrives.
+This source tree extends the supplied **LamerVault 1.1.0** Linux CLI without replacing its vault format. It builds a reusable C++20 core and a CLI executable named `lamervault`. When Qt 6 Widgets development files are available, CMake also builds `lamervault-gui`, a native Qt desktop application for KDE and other desktop environments.
 
-IMPORTANT SECURITY MODEL
-------------------------
-LamerVault deliberately does NOT encrypt the vault and does NOT use a master
-password. It applies a fixed, reversible obfuscation transform to the data file
-so the contents are not immediately readable as plain JSON in a text editor.
-This is NOT encryption and provides NO meaningful protection against someone
-who obtains the vault file and the program. Do not treat it as secure storage
-against theft, malware, or another person with access to the drive.
+The Windows CLI is built from the same core and source tree. Its executable name is `lamervault.exe` and the Windows release version is `1.0.0`.
 
-The application attempts to set the vault file to owner read/write (0600) on
-filesystems that support Unix permissions. FAT32/exFAT and some shared drives
-do not enforce Unix file permissions. Physical control of the thumbdrive is
-therefore essential. No master password or recovery key can be forgotten.
+## Important security notice
 
-PORTABLE LAYOUT
----------------
-Keep these together on the thumbdrive:
-  lamervault          compiled application
-  lamervault.dat      created automatically when first saving an entry
+LamerVault 1.1.0 uses a fixed reversible obfuscation transformation and an integrity checksum. **It is not encryption.** There is no master password. Anyone who obtains the vault file and the program can recover the passwords. Do not treat the existing format as protection against theft, malware, or another person with access to the file.
 
-By default the data file is created beside the executable, not in the current
-working directory. You can override this with --vault PATH.
+## Preserving the original
 
-RUN
----
-  ./lamervault
+The unmodified supplied files are retained in `legacy/`:
 
-OPTIONS
--------
-  --help             Show command-line options
-  --version          Show version
-  --vault PATH       Choose a vault file
-  --import FILE      Import a .csv or .json browser export and exit
-  --list             List labels, URLs and usernames (never passwords)
-  --self-test        Run internal checks
+- `lamervault-1.1.0.cpp`
+- `CMakeLists-1.1.0.txt`
+- `README-1.1.0.txt`
+- `lamervault-1.1.0` (original Linux executable)
 
-BROWSER IMPORT
---------------
-CSV imports support common Chrome and Firefox export headers, including:
-  name,url,username,password
-  url,username,password,httpRealm,formActionOrigin,...
+`tests/fixtures/legacy 1.1.0 fixture.dat` is a small test database created by running that unmodified executable with `--add`. It contains dummy credentials only.
 
-JSON imports support common plaintext credential objects containing fields such
-as name/title, url/origin/hostname, username/user, and password/pass.
+## Build
 
-Firefox's internal logins.json normally contains NSS-encrypted username and
-password fields tied to the Firefox profile. LamerVault intentionally does not
-attempt to decrypt those profile records. Use Firefox's built-in password
-export to CSV instead. The CSV export contains plaintext passwords; handle it
-carefully and delete the temporary export when finished.
+See [docs/BUILDING.md](docs/BUILDING.md) for Linux, Qt GUI, and Windows instructions. A CLI/core build does not require third-party libraries. The native GUI requires Qt 6 Widgets. The CMake configure step reports and omits the GUI target when Qt 6 is unavailable; use `-DLAMERVAULT_REQUIRE_GUI=ON` when a GUI build is mandatory.
 
-CSV EXPORT
-----------
-The application's CSV export is plaintext and requires typing EXPORT to
-confirm. Keep exported CSV files private and remove them when no longer needed.
+## Current capabilities in this source tree
 
-BUILD FROM SOURCE
------------------
-  g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic lamervault.cpp -o lamervault
+- Shared format reader/writer based on the original JSON parser, serializer, `LMRVLT01` header, FNV-1a checksum, and reversible transformation.
+- Refactored CLI with interactive add/edit/delete/search/reveal, list, import, CSV export, `--help`, `--version`, and self-test.
+- Format-compatible backup before replacing an existing valid vault (`<vault>.bak`). Invalid existing files are refused rather than overwritten.
+- Linux tab-completable path prompts and visible password entry.
+- Native Qt 6 GUI source: vault management, entry CRUD, favorites and recent-entry metadata in a separate `.gui.ini` sidecar, search/sorting, password generation using OS randomness, reveal/copy controls, and clipboard clear timer.
+- Windows CLI source with Unicode command-line path conversion, executable-directory default vault selection, and Windows atomic replacement.
+- Automated core and Linux original-CLI compatibility tests.
 
-Or use CMake:
-  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-  cmake --build build -j
+## Vault compatibility
 
-No third-party libraries are required.
+The database payload remains the original version-1 structure with `format`, `version`, and `entries`. Every entry retains the original `title`, `url`, `username`, `password`, and `notes` field names. GUI-only favorites and entry timestamps are stored in a separate `<vault>.gui.ini` sidecar and are deliberately not injected into the shared vault file, because the original CLI does not preserve unknown entry fields.
 
-THUMB DRIVE NOTES
------------------
-Use a filesystem suitable for the target OS. Safely eject the drive after
-closing the program. Do not unplug it during a save. Keep a separate backup of
-the obfuscated .dat file if you cannot afford to lose the entries. A backup is
-still reversible and is not protected by encryption.
+See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and [docs/TESTING.md](docs/TESTING.md).
 
-RELEASE BINARY
---------------
-The supplied Linux x86_64 release executable is statically linked. It does not
-need a separately installed C++ runtime or third-party shared libraries.
+## License
+
+No license file was present in the supplied 1.1.0 package. This engineering source package does not invent or assign a license. Confirm the project's intended license before redistribution.
